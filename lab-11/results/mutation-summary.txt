@@ -1,0 +1,22 @@
+
+===== start =====
+Generated: 63
+Killed: 17
+Score: 26.98%
+KILLED: 17
+SURVIVED: 46
+
+===== B1 =====
+Generated: 63
+Killed: 45
+Score: 71.43%
+KILLED: 45
+SURVIVED: 18
+
+===== B2 =====
+Generated: 63
+Killed: 63
+Score: 100.00%
+KILLED: 63
+
+Remaining mutants:
