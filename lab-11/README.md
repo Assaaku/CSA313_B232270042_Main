@@ -108,7 +108,7 @@ letterGrade() дээр нийт 19 мутант амьд үлдсэн.
 
 | ID | Мөр | PIT мутацийн тайлбар | Тоо | Ангилал | Үндэслэл ба арга хэмжээ |
 |---|---:|---|---:|---|---|
-| 20 | 36 | Changed switch default to be first case | 1 | Тест дутуу, урьдчилсан ангилал | Default салааны зан төлөв өөрчлөгдөж болзошгүй. F дүнгийн голчийг яг 0.0 гэж шалгаж, дахин PIT ажиллуулсны дараа ангиллыг баталгаажуулна. |
+| 20 | 36 | Changed switch default to be first case | 1 | Тест дутуу | Default салааны өөрчлөлт F дүнгийн голчийг буруу тооцоход хүргэнэ. F дүнгийн голчийг яг 0.0 гэж шалгаснаар B1 шатанд энэ мутант баригдсан. |
 | 21 | 38 | Replaced double addition with subtraction | 1 | Тест дутуу | B дүнгийн 3 оноог нэмэхийн оронд хасвал голч буруу гарна. Яг 3.0 болон холимог дүнгийн голчийг шалгана. |
 | 22 | 40 | Replaced double addition with subtraction | 1 | Тест дутуу | D дүнгийн 1 оноог хасахад голч буруу гарна. Яг 1.0 утгыг шалгана. |
 | 23 | 44 | replaced double return with 0.0d | 1 | Тест дутуу | 0.0 нь зөвшөөрөгдөх мужид байгаа боловч бүх дүнгийн зөв голч биш. Тооцоолсон голчийг assertEquals ашиглан шалгана. |
@@ -150,4 +150,324 @@ scholarship() дээр нийт 23 мутант амьд үлдсэн.
 Дараагийн шатанд assertion-уудыг сайжруулж, зааг утгын тестүүдийг нэмсний дараа үлдсэн мутантуудыг дахин шинжилнэ.
 
 Бүтэн жагсаалт: [surviving-mutants.txt](results/surviving-mutants.txt)
+
+
+---
+
+## Хэсэг B — Тестийн чанарыг сайжруулах
+
+### B1 — Assertion-уудыг хүчтэй болгох
+
+Starter-ийн 6 тестийн оролтуудыг хэвээр үлдээж, сул assertion-уудыг тодорхой утга шалгах assertion-аар сольсон.
+
+Өмнөх хувилбар:
+
+```java
+assertNotNull(calc.letterGrade(95));
+```
+
+Сайжруулсан хувилбар:
+
+```java
+assertEquals("A", calc.letterGrade(95));
+```
+
+GPA-ийн хувьд зөвхөн 0-4 мужид байгаа эсэхийг шалгахын оронд бодит тооцоолсон үр дүнг шалгасан.
+
+```java
+assertEquals(3.5, calc.gpa(new double[]{95, 85}), 0.000001);
+assertEquals(1.5, calc.gpa(new double[]{75, 65}), 0.000001);
+assertEquals(0.0, calc.gpa(new double[]{40}), 0.000001);
+```
+
+Тэтгэлгийн хувьд 0-100 муж шалгахын оронд 100, 70, 50 болон 0 гэсэн тодорхой үр дүнг assertEquals ашиглан шалгасан.
+
+JUnit үр дүн:
+
+```text
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+PIT үр дүн:
+
+```text
+Generated 63 mutations Killed 45 (71%)
+Mutations with no coverage 0. Test strength 71%
+```
+
+Тестийн тоо өөрчлөгдөөгүй боловч 28 нэмэлт мутант баригдсан. Энэ нь assertion-ийн чанар тестийн тооноос дутахгүй чухал болохыг харуулсан.
+
+B1-ийн дараа 18 мутант амьд үлдсэн.
+
+Нотолгоо:
+
+- [JUnit output](results/mvn-test-B1.txt)
+- [PIT output](results/pit-B1.txt)
+- [PIT XML](results/mutations-B1.xml)
+
+### B2 — Зааг утгын тестүүд
+
+B1-ийн дараа 13 нэмэлт тестийн метод оруулж, нийт тестийн тоог 19 болгосон.
+
+#### Letter grade
+
+| Оролт | Хүлээгдэж буй үр дүн |
+|---:|---|
+| 100 | A |
+| 90 | A |
+| 89.99 | B |
+| 80 | B |
+| 79.99 | C |
+| 70 | C |
+| 69.99 | D |
+| 60 | D |
+| 59.99 | F |
+| 0 | F |
+| -0.01 | IllegalArgumentException |
+| 100.01 | IllegalArgumentException |
+
+Эдгээр тестүүд нь нөхцөлийн зааг өөрчлөгдсөн мутантуудыг илрүүлнэ.
+
+#### GPA
+
+| Үсгэн дүн | Хүлээгдэж буй GPA |
+|---|---:|
+| A | 4.0 |
+| B | 3.0 |
+| C | 2.0 |
+| D | 1.0 |
+| F | 0.0 |
+
+Үсгэн дүн бүрийн GPA утгыг тусад нь шалгасан. Мөн олон элементтэй массивын дундаж, null, хоосон массив болон массив доторх буруу оноог шалгасан.
+
+```java
+assertEquals(
+    2.0,
+    calc.gpa(new double[]{95, 85, 75, 65, 55}),
+    0.000001
+);
+```
+
+#### Scholarship
+
+| GPA | Credits | Violation | Expected |
+|---:|---:|---|---:|
+| 3.8 | 15 | false | 100 |
+| 3.7999 | 15 | false | 70 |
+| 3.8 | 14 | false | 70 |
+| 3.4 | 12 | false | 70 |
+| 3.3999 | 12 | false | 50 |
+| 3.4 | 11 | false | 50 |
+| 3.0 | 0 | false | 50 |
+| 2.9999 | 0 | false | 0 |
+| 0.0 | 0 | false | 0 |
+| 4.0 | 15 | false | 100 |
+| 4.0 | 20 | true | 0 |
+
+GPA болон credits нөхцөлүүдийг бие даан өөрчилж, short-circuit нөхцөлийн бүрэлдэхүүн хэсгүүдийг шалгасан. Мөн GPA 0-ээс бага, 4-өөс их болон credits сөрөг байх нөхцөлийг шалгасан.
+
+JUnit үр дүн:
+
+```text
+Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+PIT үр дүн:
+
+```text
+Generated 63 mutations Killed 63 (100%)
+Mutations with no coverage 0. Test strength 100%
+```
+
+B1-ийн дараа үлдсэн 18 мутант бүгд B2 шатанд баригдсан.
+
+---
+
+### Гурван хэмжилтийн харьцуулалт
+
+| Үе шат | Tests | Generated | Killed | Survived | Mutation Coverage | Test Strength |
+|---|---:|---:|---:|---:|---:|---:|
+| Starter | 6 | 63 | 17 | 46 | 27% | 27% |
+| B1 | 6 | 63 | 45 | 18 | 71% | 71% |
+| B2 | 19 | 63 | 63 | 0 | 100% | 100% |
+
+Хувийн нарийвчилсан утгууд:
+
+- Starter: 26.98%
+- B1: 71.43%
+- B2: 100.00%
+
+Assertion сайжруулснаар 28 мутант, зааг утгын болон нэмэлт тестүүдээр үлдсэн 18 мутант баригдсан.
+
+Эцсийн mutation coverage 100% болсон нь лабораторийн 85%-ийн шаардлагыг давуулан биелүүлсэн.
+
+### Эцсийн PIT тайлан
+
+![Final PIT report](screenshots/pit-final.png)
+
+Эцсийн хэмжилт:
+
+```text
+KILLED: 63
+SURVIVED: 0
+NO_COVERAGE: 0
+```
+
+Эхний 46 амьд мутант бүгд баригдсан тул тест дутуу гэсэн ангилал батлагдсан. 36-р мөрийн switch mutation мөн баригдсан бөгөөд equivalent гэж ангилах шаардлагагүй.
+
+### JaCoCo харьцуулалт
+
+| Үзүүлэлт | Эхлэл | Эцсийн |
+|---|---:|---:|
+| Line covered | 25/25 | 25/25 |
+| Line coverage | 100% | 100% |
+| Branch covered | 38/41 | 41/41 |
+| Branch coverage | 92.7% | 100% |
+| Mutation coverage | 27% | 100% |
+
+Line coverage хэвээр үлдсэн боловч mutation coverage 27%-аас 100% хүртэл өссөн. Кодын мөрүүдийг ажиллуулах болон зөв үр дүнг баталгаажуулах нь ялгаатай ойлголт болох нь харагдсан.
+
+Нотолгоо:
+
+- [Initial PIT](results/pit-start.txt)
+- [B1 PIT](results/pit-B1.txt)
+- [B2 PIT](results/pit-B2.txt)
+- [Mutation summary](results/mutation-summary.txt)
+- [Initial JaCoCo](results/jacoco-start.csv)
+- [Final JaCoCo](results/jacoco-final.csv)
+
+---
+
+## Хэсэг C — Гар мутацийн туршилт
+
+### C1 — Conditional boundary mutation
+
+ScholarshipCalculator.java файлын 52-р мөрийг түр өөрчилсөн.
+
+Анхны код:
+
+```java
+if (gpa >= 3.8 && credits >= 15) return 100;
+```
+
+Мутацитай код:
+
+```java
+if (gpa > 3.8 && credits >= 15) return 100;
+```
+
+Яг 3.8 GPA болон 15 credits бүхий оюутанд 100 хувийн оронд 70 хувийн тэтгэлэг олгогдох болсон.
+
+Тестийн үр дүн:
+
+```text
+Tests run: 19, Failures: 1, Errors: 0, Skipped: 0
+BUILD FAILURE
+```
+
+Унасан тест:
+
+```text
+ScholarshipCalculatorTest.scholarship_hundredPercentBoundary
+```
+
+Бодит алдааны мөр:
+
+```text
+ScholarshipCalculatorTest.scholarship_hundredPercentBoundary:138 expected: <100> but was: <70>
+```
+
+B2 шатанд нэмсэн зааг утгын тест энэхүү мутацийг илрүүлсэн.
+
+Нотолгоо: [Manual mutant output](results/mvn-test-manual-mutant.txt)
+
+Туршилтын дараа git restore ашиглан эх кодыг сэргээсэн.
+
+### C2 — Equivalent mutant
+
+GPA функцын 31-р мөрийг түр өөрчилсөн.
+
+Анхны код:
+
+```java
+if (scores == null || scores.length == 0) {
+```
+
+Equivalent mutant:
+
+```java
+if (scores == null || scores.length <= 0) {
+```
+
+Java массивын урт сөрөг утгатай байх боломжгүй тул хоёр нөхцөл null биш массивын бүх боломжит оролтод ижил үр дүн өгнө. Null оролтын хувьд short-circuit evaluation хэвээр үйлчлэх учраас ажиглагдах зан төлөв өөрчлөгдөхгүй бөгөөд ямар ч зөв функциональ тест энэ хоёр хувилбарыг ялгах боломжгүй.
+
+Туршилтын үр дүн:
+
+```text
+Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+Нотолгоо: [Equivalent mutant output](results/mvn-test-equivalent-mutant.txt)
+
+Энэ нь PIT-ийн эцсийн тайлангаас үлдсэн мутант биш, equivalent mutation ойлголтыг харуулах зорилгоор тусад нь зохиосон жишээ юм.
+
+### Эх кодыг сэргээсэн үр дүн
+
+Хоёр гар мутацийн дараа эх кодыг сэргээж, Maven clean verify ажиллуулсан.
+
+```text
+Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+Starter commit 282e7dc болон эцсийн src/main хооронд ялгаа байхгүйг git diff ашиглан шалгасан.
+
+Нотолгоо: [Restored build](results/mvn-verify-restored.txt)
+
+---
+
+## Үр дүнгийн файлууд
+
+```text
+results/
+├── java-version.txt
+├── maven-version.txt
+├── jacoco-start.csv
+├── jacoco-final.csv
+├── mvn-verify-start.txt
+├── mvn-test-B1.txt
+├── mvn-verify-final.txt
+├── mvn-verify-restored.txt
+├── pit-start.txt
+├── pit-B1.txt
+├── pit-B2.txt
+├── mutations-start.xml
+├── mutations-B1.xml
+├── mutations-B2.xml
+├── surviving-mutants.txt
+├── mutation-summary.txt
+├── mvn-test-manual-mutant.txt
+└── mvn-test-equivalent-mutant.txt
+
+screenshots/
+├── jacoco-start.png
+└── pit-final.png
+```
+
+---
+
+## Дүгнэлт
+
+Code coverage нь кодын мөр болон салаанууд ажилласан эсэхийг хэмждэг бол mutation coverage нь тестүүд кодын зан төлөвийн өөрчлөлтийг илрүүлж чадаж байгаа эсэхийг хэмждэг. Эхний тестүүд line coverage 100% байсан ч сул assertion-уудаас шалтгаалан mutation coverage ердөө 27% гарсан. Assertion-уудыг тодорхой утга шалгадаг болгосноор тестийн тоог нэмэхгүйгээр mutation coverage 71% болсон. Зааг утгын болон нэмэлт тестүүдээр бүх 63 мутантыг барьж, mutation coverage 100%-д хүрсэн. Equivalent mutant-ийн туршилт нь кодын бүх өөрчлөлт зан төлөвийн өөрчлөлт үүсгэдэггүйг харуулсан. AI ашиглан бичүүлсэн тестүүд өндөр coverage өгч болох ч сул assertion болон орхигдсон зааг утгуудтай байж болох тул mutation testing ашиглан чанарыг шалгах хэрэгтэй. Иймээс code coverage, mutation testing болон specification-д тулгуурласан assertion-уудыг хамтад нь ашиглах нь илүү найдвартай тестийн багц бий болгоно.
+
+---
+
+## AI ашиглалт
+
+AI туслахыг лабораторийн командуудыг дарааллуулах, мутантуудыг ангилах, assertion болон зааг утгын тестүүд боловсруулах, README тайланг эмхлэхэд ашигласан.
+
+Бүх тест, JaCoCo болон PIT хэмжилтийг өөрийн Fedora Linux орчинд ажиллуулж шалгасан. Тайланд оруулсан тоон мэдээллийг results/ дотор хадгалсан бодит гаралтуудтай тулгасан.
 
