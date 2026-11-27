@@ -32,7 +32,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running mn.edu.must.sqat.ScholarshipCalculatorTest
-[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.114 s -- in mn.edu.must.sqat.ScholarshipCalculatorTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in mn.edu.must.sqat.ScholarshipCalculatorTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -48,6 +48,6 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  2.406 s
-[INFO] Finished at: 2026-11-27T18:34:32+08:00
+[INFO] Total time:  2.642 s
+[INFO] Finished at: 2026-11-27T18:39:38+08:00
 [INFO] ------------------------------------------------------------------------

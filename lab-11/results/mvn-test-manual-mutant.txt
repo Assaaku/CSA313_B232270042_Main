@@ -27,8 +27,8 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running mn.edu.must.sqat.ScholarshipCalculatorTest
-[ERROR] Tests run: 19, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.103 s <<< FAILURE! -- in mn.edu.must.sqat.ScholarshipCalculatorTest
-[ERROR] mn.edu.must.sqat.ScholarshipCalculatorTest.scholarship_hundredPercentBoundary -- Time elapsed: 0.005 s <<< FAILURE!
+[ERROR] Tests run: 19, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.142 s <<< FAILURE! -- in mn.edu.must.sqat.ScholarshipCalculatorTest
+[ERROR] mn.edu.must.sqat.ScholarshipCalculatorTest.scholarship_hundredPercentBoundary -- Time elapsed: 0.009 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <100> but was: <70>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -36,7 +36,7 @@ org.opentest4j.AssertionFailedError: expected: <100> but was: <70>
 	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
 	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
 	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
-	at mn.edu.must.sqat.ScholarshipCalculatorTest.scholarship_hundredPercentBoundary(ScholarshipCalculatorTest.java:149)
+	at mn.edu.must.sqat.ScholarshipCalculatorTest.scholarship_hundredPercentBoundary(ScholarshipCalculatorTest.java:138)
 	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
 	at java.base/java.util.ArrayList.forEach(Unknown Source)
 	at java.base/java.util.ArrayList.forEach(Unknown Source)
@@ -45,15 +45,15 @@ org.opentest4j.AssertionFailedError: expected: <100> but was: <70>
 [INFO] Results:
 [INFO] 
 [ERROR] Failures: 
-[ERROR]   ScholarshipCalculatorTest.scholarship_hundredPercentBoundary:149 expected: <100> but was: <70>
+[ERROR]   ScholarshipCalculatorTest.scholarship_hundredPercentBoundary:138 expected: <100> but was: <70>
 [INFO] 
 [ERROR] Tests run: 19, Failures: 1, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  1.790 s
-[INFO] Finished at: 2026-11-27T18:34:25+08:00
+[INFO] Total time:  1.484 s
+[INFO] Finished at: 2026-11-27T18:39:32+08:00
 [INFO] ------------------------------------------------------------------------
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project lab11-pit: There are test failures.
 [ERROR] 
