@@ -150,4 +150,15 @@ class GumballMachineTest {
             assertFalse(soldOut.hasCoin());
         }
     }
+
+    @Test
+    void lastGumballClearsCoin() {
+        GumballMachine m = new GumballMachine(1);
+
+        assertTrue(m.insertCoin());
+        assertTrue(m.turnCrank());
+
+        check(m, SOLD_OUT, 0, 1);
+        assertFalse(m.hasCoin(), "Coin must be cleared after dispensing");
+    }
 }
