@@ -87,3 +87,28 @@ stateDiagram-v2
 [INFO] BUILD SUCCESS
 ```
 [Бүтэн гаралт](results/mvn-test-B.txt)
+
+## C. Bounded model checker
+
+ExplorerTest нь дөрвөн event-ийг 0-5 хүртэлх гүнээр, эхний бохины 0, 1, 3 гэсэн утгуудад бүрэн шалгасан.
+
+Шалгасан инвариантууд:
+
+- I1: gumballs >= 0
+- I2: SOLD_OUT төлөв нь бохь дууссан нөхцөлтэй эквивалент байна.
+- I3: hasCoin нь READY төлөвтэй эквивалент байна.
+
+### Checker-ийн үр дүн
+
+
+```text
+checked=4095
+violations=196
+counterexample=initial=1, sequence=[insertCoin, turnCrank], violated=I3, state=SOLD_OUT, hasCoin=true
+```
+
+Хамгийн богино сөрөг жишээ нь нэг бохьтой машинаас эхлэн insertCoin(), turnCrank() гэсэн хоёр үйлдэл хийхэд гарсан.
+
+Сүүлийн бохийг гаргасны дараа машин SOLD_OUT төлөвт шилжсэн боловч hasCoin=true хэвээр үлдэж I3 инвариант зөрчигдсөн. B хэсгийн readyTurnCrankLastGumball тест нь төлөв болон бохины тоог шалгасан боловч hasCoin утгыг шалгаагүй учраас уг алдааг илрүүлээгүй.
+
+[Checker-ийн бүтэн гаралт](results/checker-bug.txt)
