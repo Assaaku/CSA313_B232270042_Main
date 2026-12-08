@@ -52,3 +52,38 @@ stateDiagram-v2
 
 Нийт 13 шилжилт болон эхлэх 2 төлөв байна. refill(n <= 0) үед false буцааж, тухайн төлөв болон өгөгдлийг өөрчлөхгүй.
 
+
+## B. Шилжилтийн тест
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---|---|---|---|---|---|
+| 1 | Эхлэл | constructor | n > 0 | IDLE | initialIdle |
+| 2 | Эхлэл | constructor | n == 0 | SOLD_OUT | initialSoldOut |
+| 3 | IDLE | insertCoin | - | READY | idleInsertCoin |
+| 4 | IDLE | ejectCoin | - | IDLE | idleEjectCoin |
+| 5 | IDLE | turnCrank | - | IDLE | idleTurnCrank |
+| 6 | IDLE | refill | n > 0 | IDLE | idleRefill |
+| 7 | READY | insertCoin | - | READY | readyInsertCoin |
+| 8 | READY | ejectCoin | - | IDLE | readyEjectCoin |
+| 9 | READY | turnCrank | gumballs > 1 | IDLE | readyTurnCrankWithStock |
+| 10 | READY | turnCrank | gumballs == 1 | SOLD_OUT | readyTurnCrankLastGumball |
+| 11 | READY | refill | n > 0 | READY | readyRefill |
+| 12 | SOLD_OUT | insertCoin | - | SOLD_OUT | soldOutInsertCoin |
+| 13 | SOLD_OUT | ejectCoin | - | SOLD_OUT | soldOutEjectCoin |
+| 14 | SOLD_OUT | turnCrank | - | SOLD_OUT | soldOutTurnCrank |
+| 15 | SOLD_OUT | refill | n > 0 | IDLE | soldOutRefill |
+| 16 | Дурын | refill | n <= 0 | Өөрчлөлтгүй | invalidRefillDoesNotChangeState |
+
+Шилжилтийн хамралт: 13/13 буюу 100%.
+
+Нэмэлтээр эхлэх хоёр төлөв болон refill-ийн буруу оролтыг шалгасан.
+
+Шилжилтийн тестүүд амжилттай болсон нь шалгасан нөхцөлүүдэд төлөв, буцаах утга болон бохины тоо зөв байгааг харуулж байна. Гэхдээ бүх боломжит дараалал болон дотоод төлөвийн бүх хувьсагч зөв гэсэн баталгаа болохгүй.
+
+
+```text
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in mn.edu.must.sqat.GumballMachineTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
+[Бүтэн гаралт](results/mvn-test-B.txt)
