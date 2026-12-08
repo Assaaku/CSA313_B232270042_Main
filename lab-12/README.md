@@ -112,3 +112,66 @@ counterexample=initial=1, sequence=[insertCoin, turnCrank], violated=I3, state=S
 Сүүлийн бохийг гаргасны дараа машин SOLD_OUT төлөвт шилжсэн боловч hasCoin=true хэвээр үлдэж I3 инвариант зөрчигдсөн. B хэсгийн readyTurnCrankLastGumball тест нь төлөв болон бохины тоог шалгасан боловч hasCoin утгыг шалгаагүй учраас уг алдааг илрүүлээгүй.
 
 [Checker-ийн бүтэн гаралт](results/checker-bug.txt)
+
+## D. Алдаа засварлалт
+
+### D1. Регресс тест
+
+Checker-ийн олсон сөрөг жишээг lastGumballClearsCoin нэртэй тест болгон нэмсэн. Засварын өмнө hasCoin утга true хэвээр байсан тул тест амжилтгүй болсон.
+
+
+```text
+[ERROR] Tests run: 17, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.051 s <<< FAILURE! -- in mn.edu.must.sqat.GumballMachineTest
+[ERROR] Tests run: 17, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+```
+
+[Регресс тестийн гаралт](results/mvn-test-regression-red.txt)
+
+### D2. Засвар
+
+turnCrank методын hasCoin=false үйлдлийг нөхцөлөөс гаргаж, сүүлийн бохь гарсан үед ч зоосны төлөвийг цэвэрлэдэг болгосон.
+
+
+```diff
+diff --git a/lab-12/src/main/java/mn/edu/must/sqat/GumballMachine.java b/lab-12/src/main/java/mn/edu/must/sqat/GumballMachine.java
+index f43ac6d..4372a2e 100644
+--- a/lab-12/src/main/java/mn/edu/must/sqat/GumballMachine.java
++++ b/lab-12/src/main/java/mn/edu/must/sqat/GumballMachine.java
+@@ -60,8 +60,8 @@ public class GumballMachine {
+         if (state != State.READY) return false;
+         gumballs--;
+         dispensed++;
++        hasCoin = false;
+         if (gumballs > 0) {
+-            hasCoin = false;
+             state = State.IDLE;
+         } else {
+             state = State.SOLD_OUT;
+```
+
+### Засварын дараах checker
+
+```text
+checked=4095
+violations=0
+counterexample=null
+```
+
+### Эцсийн тест
+
+```text
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in mn.edu.must.sqat.ExplorerTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in mn.edu.must.sqat.GumballMachineTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
+
+Засварын дараа регресс тест болон бусад бүх тест амжилттай болсон. Гүн 5 хүртэл зөрчилгүй байгаа нь тухайн хязгаар дотор инвариантууд биелж байгааг харуулна. Үүнээс цааших дараалал болон өөр эхлэх нөхцөлд алдаа гарах боломжтой учраас бүрэн баталгаа биш юм.
+
+- [Засварын дараах checker](results/checker-clean.txt)
+- [Эцсийн тест](results/mvn-test-final.txt)
+
+## Дүгнэлт
+
+FSM загвар нь системийн төлөв болон шилжилтийг ойлгоход хялбар болгосон. Загвараас шилжилт бүрд тохирсон тест гаргаж 100% хамралтад хүрсэн. Гэвч бүх тест амжилттай байсан ч дотоод төлөвийн алдаа байсаар байсан. Model checker ашиглан боломжит богино дарааллуудыг бүрэн шалгаж уг алдааг илрүүлсэн. Олдсон сөрөг жишээг регресс тест болгосноор засварыг баталгаажуулах боломжтой болсон. Хязгаарлагдмал гүнтэй шалгалт нь системийг бүрэн алдаагүй гэдгийг батлахгүй. TLA+ зэрэг хэрэгслээр илүү том төлөвийн загвар болон зэрэгцээ ажиллагаатай системийн инвариантуудыг шалгах боломжтой.
