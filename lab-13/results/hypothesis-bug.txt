@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-13/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, hypothesis-6.170.36, cov-7.1.0
+collecting ... collected 17 items
+
+tests_hypothesis/test_properties.py::test_grade_valid_set PASSED         [  5%]
+tests_hypothesis/test_properties.py::test_grade_monotonic PASSED         [ 11%]
+tests_hypothesis/test_properties.py::test_grade_invalid PASSED           [ 17%]
+tests_hypothesis/test_properties.py::test_gpa_range PASSED               [ 23%]
+tests_hypothesis/test_properties.py::test_gpa_order_independent PASSED   [ 29%]
+tests_hypothesis/test_properties.py::test_empty_gpa PASSED               [ 35%]
+tests_hypothesis/test_properties.py::test_scholarship_valid_set PASSED   [ 41%]
+tests_hypothesis/test_properties.py::test_violation_removes_scholarship PASSED [ 47%]
+tests_hypothesis/test_properties.py::test_scholarship_monotonic PASSED   [ 52%]
+tests_hypothesis/test_properties.py::test_scholarship_invalid PASSED     [ 58%]
+tests_hypothesis/test_properties.py::test_total_valid_range PASSED       [ 64%]
+tests_hypothesis/test_properties.py::test_invalid_attendance PASSED      [ 70%]
+tests_hypothesis/test_properties.py::test_lab_below_limit PASSED         [ 76%]
+tests_hypothesis/test_properties.py::test_lab_above_limit FAILED         [ 82%]
+tests_hypothesis/test_properties.py::test_invalid_quiz1 PASSED           [ 88%]
+tests_hypothesis/test_properties.py::test_invalid_quiz2 PASSED           [ 94%]
+tests_hypothesis/test_properties.py::test_invalid_exam PASSED            [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_lab_above_limit _____________________________
+
+    @given(valid=VALID, invalid=st.integers(41, 140))
+>   def test_lab_above_limit(valid, invalid):
+                   ^^^
+
+tests_hypothesis/test_properties.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests_hypothesis/test_properties.py:124: in test_lab_above_limit
+    reject_field(valid, 1, invalid)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+valid = (0, 0, 0, 0, 0), index = 1, invalid = 41
+
+    def reject_field(valid, index, invalid):
+        values = list(valid)
+        values[index] = invalid
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_lab_above_limit(
+E           valid=(0, 0, 0, 0, 0),  # or any other generated value
+E           invalid=41,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-13/calc.py:64
+
+tests_hypothesis/test_properties.py:107: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-16--47e22023.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_lab_above_limit - Failed: DI...
+========================= 1 failed, 16 passed in 1.00s =========================
