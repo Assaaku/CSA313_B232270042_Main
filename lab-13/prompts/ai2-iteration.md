@@ -1,6 +1,6 @@
 # AI 2 coverage iteration
 AI: Claude
-Model: {
+Model: Claude (exact model version not recorded)
 Date: 2026-12-16
 
 Review the following pytest results for your generated tests.
