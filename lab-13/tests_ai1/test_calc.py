@@ -43,3 +43,39 @@ def test_total_score_maximum():
 def test_total_score_lab_above_limit():
     with pytest.raises(ValueError):
         calc.total_score(0, 41, 0, 0, 0)
+
+
+def test_gpa_empty():
+    with pytest.raises(ValueError):
+        calc.gpa([])
+
+
+def test_scholarship_with_violation():
+    assert calc.scholarship(4.0, 20, True) == 0
+
+
+@pytest.mark.parametrize("gpa, credits", [
+    (-1, 15),
+    (4.1, 15),
+    (3.5, -1),
+])
+def test_invalid_scholarship(gpa, credits):
+    with pytest.raises(ValueError):
+        calc.scholarship(gpa, credits, False)
+
+
+@pytest.mark.parametrize("values", [
+    (-1, 0, 0, 0, 0),
+    (11, 0, 0, 0, 0),
+    (0, -1, 0, 0, 0),
+    (0, 51, 0, 0, 0),
+    (0, 0, -1, 0, 0),
+    (0, 0, 11, 0, 0),
+    (0, 0, 0, -1, 0),
+    (0, 0, 0, 11, 0),
+    (0, 0, 0, 0, -1),
+    (0, 0, 0, 0, 31),
+])
+def test_invalid_total_components(values):
+    with pytest.raises(ValueError):
+        calc.total_score(*values)
