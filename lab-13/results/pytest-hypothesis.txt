@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-13/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, hypothesis-6.170.36, cov-7.1.0
+collecting ... collected 17 items
+
+tests_hypothesis/test_properties.py::test_grade_valid_set PASSED         [  5%]
+tests_hypothesis/test_properties.py::test_grade_monotonic PASSED         [ 11%]
+tests_hypothesis/test_properties.py::test_grade_invalid PASSED           [ 17%]
+tests_hypothesis/test_properties.py::test_gpa_range PASSED               [ 23%]
+tests_hypothesis/test_properties.py::test_gpa_order_independent PASSED   [ 29%]
+tests_hypothesis/test_properties.py::test_empty_gpa PASSED               [ 35%]
+tests_hypothesis/test_properties.py::test_scholarship_valid_set PASSED   [ 41%]
+tests_hypothesis/test_properties.py::test_violation_removes_scholarship PASSED [ 47%]
+tests_hypothesis/test_properties.py::test_scholarship_monotonic PASSED   [ 52%]
+tests_hypothesis/test_properties.py::test_scholarship_invalid PASSED     [ 58%]
+tests_hypothesis/test_properties.py::test_total_valid_range PASSED       [ 64%]
+tests_hypothesis/test_properties.py::test_invalid_attendance PASSED      [ 70%]
+tests_hypothesis/test_properties.py::test_lab_below_limit PASSED         [ 76%]
+tests_hypothesis/test_properties.py::test_lab_above_limit XFAIL (lab...) [ 82%]
+tests_hypothesis/test_properties.py::test_invalid_quiz1 PASSED           [ 88%]
+tests_hypothesis/test_properties.py::test_invalid_quiz2 PASSED           [ 94%]
+tests_hypothesis/test_properties.py::test_invalid_exam PASSED            [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-hypothesis.json
+======================== 16 passed, 1 xfailed in 0.94s =========================

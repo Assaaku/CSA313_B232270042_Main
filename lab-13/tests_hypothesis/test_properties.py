@@ -1,5 +1,5 @@
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given, example, strategies as st
 import calc
 
 
@@ -119,6 +119,8 @@ def test_lab_below_limit(valid, excess):
     reject_field(valid, 1, -excess)
 
 
+@pytest.mark.xfail(strict=True, reason="lab scores above 40 are incorrectly accepted")
+@example(valid=(0, 0, 0, 0, 0), invalid=41)
 @given(valid=VALID, invalid=st.integers(41, 140))
 def test_lab_above_limit(valid, invalid):
     reject_field(valid, 1, invalid)
