@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-13/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, hypothesis-6.170.36, cov-7.1.0
+collecting ... collected 16 items
+
+tests_ai1/test_calc.py::test_letter_grade[0-F] PASSED                    [  6%]
+tests_ai1/test_calc.py::test_letter_grade[59-F] PASSED                   [ 12%]
+tests_ai1/test_calc.py::test_letter_grade[60-D] PASSED                   [ 18%]
+tests_ai1/test_calc.py::test_letter_grade[70-C] PASSED                   [ 25%]
+tests_ai1/test_calc.py::test_letter_grade[80-B] PASSED                   [ 31%]
+tests_ai1/test_calc.py::test_letter_grade[90-A] PASSED                   [ 37%]
+tests_ai1/test_calc.py::test_letter_grade[100-A] PASSED                  [ 43%]
+tests_ai1/test_calc.py::test_invalid_grade[-1] PASSED                    [ 50%]
+tests_ai1/test_calc.py::test_invalid_grade[101] PASSED                   [ 56%]
+tests_ai1/test_calc.py::test_gpa_mixed_grades PASSED                     [ 62%]
+tests_ai1/test_calc.py::test_scholarship[3.8-15-100] PASSED              [ 68%]
+tests_ai1/test_calc.py::test_scholarship[3.4-12-70] PASSED               [ 75%]
+tests_ai1/test_calc.py::test_scholarship[3.0-0-50] PASSED                [ 81%]
+tests_ai1/test_calc.py::test_scholarship[2.9-20-0] PASSED                [ 87%]
+tests_ai1/test_calc.py::test_total_score_maximum PASSED                  [ 93%]
+tests_ai1/test_calc.py::test_total_score_lab_above_limit FAILED          [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_total_score_lab_above_limit _______________________
+
+    def test_total_score_lab_above_limit():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:43: Failed
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_lab_above_limit - Failed: DID...
+========================= 1 failed, 15 passed in 0.09s =========================
