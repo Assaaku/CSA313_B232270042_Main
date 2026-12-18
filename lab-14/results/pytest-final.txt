@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-14/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-14
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 37 items
+
+tests_ai/test_validators.py::test_email[valid-short] PASSED              [  2%]
+tests_ai/test_validators.py::test_email[valid-regular] PASSED            [  5%]
+tests_ai/test_validators.py::test_email[missing-at] PASSED               [  8%]
+tests_ai/test_validators.py::test_email[multiple-at] PASSED              [ 10%]
+tests_ai/test_validators.py::test_email[missing-domain-dot] PASSED       [ 13%]
+tests_ai/test_validators.py::test_email[empty-local] PASSED              [ 16%]
+tests_ai/test_validators.py::test_email[dot-before-at] PASSED            [ 18%]
+tests_ai/test_validators.py::test_email[blocked-domain] PASSED           [ 21%]
+tests_ai/test_validators.py::test_email[blocked-domain-uppercase] PASSED [ 24%]
+tests_ai/test_validators.py::test_email[dot-only-prefix] PASSED          [ 27%]
+tests_ai/test_validators.py::test_email[subdomain] PASSED                [ 29%]
+tests_ai/test_validators.py::test_email[empty-email] PASSED              [ 32%]
+tests_ai/test_validators.py::test_password_strength[-weak] PASSED        [ 35%]
+tests_ai/test_validators.py::test_password_strength[Abc1234-weak] PASSED [ 37%]
+tests_ai/test_validators.py::test_password_strength[Abc12345-strong] PASSED [ 40%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 43%]
+tests_ai/test_validators.py::test_password_strength[12345678-medium] PASSED [ 45%]
+tests_ai/test_validators.py::test_password_strength[!!!!!!!!-medium] PASSED [ 48%]
+tests_ai/test_validators.py::test_password_strength[abc!!!12-strong] PASSED [ 51%]
+tests_ai/test_validators.py::test_password_strength[abcdefghi-medium] PASSED [ 54%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 56%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 59%]
+test_check_staff.py::test_u2_conflicting_identity PASSED                 [ 62%]
+test_check_staff.py::test_completeness_missing_values PASSED             [ 64%]
+test_check_staff.py::test_completeness_clean PASSED                      [ 67%]
+test_check_staff.py::test_validity_invalid_values PASSED                 [ 70%]
+test_check_staff.py::test_validity_clean_boundary PASSED                 [ 72%]
+test_check_staff.py::test_validity_skip_missing PASSED                   [ 75%]
+test_check_staff.py::test_consistency_invalid_values PASSED              [ 78%]
+test_check_staff.py::test_consistency_clean PASSED                       [ 81%]
+test_check_staff.py::test_accuracy_invalid_values PASSED                 [ 83%]
+test_check_staff.py::test_accuracy_clean PASSED                          [ 86%]
+test_check_staff.py::test_timeliness_stale PASSED                        [ 89%]
+test_check_staff.py::test_timeliness_boundary PASSED                     [ 91%]
+test_check_staff.py::test_timeliness_recent PASSED                       [ 94%]
+test_check_staff.py::test_k_anonymity_unique PASSED                      [ 97%]
+test_check_staff.py::test_k_anonymity_shared PASSED                      [100%]
+
+============================== 37 passed in 0.04s ==============================
