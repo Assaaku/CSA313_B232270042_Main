@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests_pw/login.spec.ts:20:5 › healed locator (280ms)
+
+  1 passed (917ms)
