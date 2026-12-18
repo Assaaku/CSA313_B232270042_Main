@@ -1,0 +1,2 @@
+Rows checked: 20
+Issues: 0

@@ -1,0 +1,8 @@
+Row count: 19, expected 20
+Row 4: invalid email invalid-email
+Row 5: age=200 outside range
+Row 6: empty name
+Row 7: invalid age=abc
+Rows [2, 3]: duplicate email ari.demo@example.com
+Rows checked: 19
+Issues: 6
