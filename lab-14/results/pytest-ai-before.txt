@@ -1,0 +1,241 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-14/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-14
+configfile: pyproject.toml
+collecting ... collected 20 items
+
+tests_ai/test_validators.py::test_email[valid-short] PASSED              [  5%]
+tests_ai/test_validators.py::test_email[valid-regular] PASSED            [ 10%]
+tests_ai/test_validators.py::test_email[missing-at] PASSED               [ 15%]
+tests_ai/test_validators.py::test_email[multiple-at] FAILED              [ 20%]
+tests_ai/test_validators.py::test_email[missing-domain-dot] FAILED       [ 25%]
+tests_ai/test_validators.py::test_email[empty-local] FAILED              [ 30%]
+tests_ai/test_validators.py::test_email[dot-before-at] FAILED            [ 35%]
+tests_ai/test_validators.py::test_email[blocked-domain] PASSED           [ 40%]
+tests_ai/test_validators.py::test_email[blocked-domain-uppercase] FAILED [ 45%]
+tests_ai/test_validators.py::test_email[dot-only-prefix] PASSED          [ 50%]
+tests_ai/test_validators.py::test_email[subdomain] PASSED                [ 55%]
+tests_ai/test_validators.py::test_email[empty-email] PASSED              [ 60%]
+tests_ai/test_validators.py::test_password_strength[-weak] PASSED        [ 65%]
+tests_ai/test_validators.py::test_password_strength[Abc1234-weak] PASSED [ 70%]
+tests_ai/test_validators.py::test_password_strength[Abc12345-strong] PASSED [ 75%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 80%]
+tests_ai/test_validators.py::test_password_strength[12345678-medium] PASSED [ 85%]
+tests_ai/test_validators.py::test_password_strength[!!!!!!!!-medium] PASSED [ 90%]
+tests_ai/test_validators.py::test_password_strength[abc!!!12-strong] PASSED [ 95%]
+tests_ai/test_validators.py::test_password_strength[abcdefghi-medium] PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_email[multiple-at] ____________________________
+
+email = 'a@@b.com', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            ("a@b.co", True),
+            ("student@example.edu", True),
+            ("a.example.com", False),
+            ("a@@b.com", False),
+            ("a@localhost", False),
+            ("@b.com", False),
+            ("a.b@localhost", False),
+            ("a@test.com", False),
+            ("A@TEST.COM", False),
+            ("a@.com", True),
+            ("a@sub.test.com", True),
+            ("", False),
+        ],
+        ids=[
+            "valid-short",
+            "valid-regular",
+            "missing-at",
+            "multiple-at",
+            "missing-domain-dot",
+            "empty-local",
+            "dot-before-at",
+            "blocked-domain",
+            "blocked-domain-uppercase",
+            "dot-only-prefix",
+            "subdomain",
+            "empty-email",
+        ],
+    )
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.com')
+
+tests_ai/test_validators.py:38: AssertionError
+________________________ test_email[missing-domain-dot] ________________________
+
+email = 'a@localhost', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            ("a@b.co", True),
+            ("student@example.edu", True),
+            ("a.example.com", False),
+            ("a@@b.com", False),
+            ("a@localhost", False),
+            ("@b.com", False),
+            ("a.b@localhost", False),
+            ("a@test.com", False),
+            ("A@TEST.COM", False),
+            ("a@.com", True),
+            ("a@sub.test.com", True),
+            ("", False),
+        ],
+        ids=[
+            "valid-short",
+            "valid-regular",
+            "missing-at",
+            "multiple-at",
+            "missing-domain-dot",
+            "empty-local",
+            "dot-before-at",
+            "blocked-domain",
+            "blocked-domain-uppercase",
+            "dot-only-prefix",
+            "subdomain",
+            "empty-email",
+        ],
+    )
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@localhost')
+
+tests_ai/test_validators.py:38: AssertionError
+___________________________ test_email[empty-local] ____________________________
+
+email = '@b.com', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            ("a@b.co", True),
+            ("student@example.edu", True),
+            ("a.example.com", False),
+            ("a@@b.com", False),
+            ("a@localhost", False),
+            ("@b.com", False),
+            ("a.b@localhost", False),
+            ("a@test.com", False),
+            ("A@TEST.COM", False),
+            ("a@.com", True),
+            ("a@sub.test.com", True),
+            ("", False),
+        ],
+        ids=[
+            "valid-short",
+            "valid-regular",
+            "missing-at",
+            "multiple-at",
+            "missing-domain-dot",
+            "empty-local",
+            "dot-before-at",
+            "blocked-domain",
+            "blocked-domain-uppercase",
+            "dot-only-prefix",
+            "subdomain",
+            "empty-email",
+        ],
+    )
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.com')
+
+tests_ai/test_validators.py:38: AssertionError
+__________________________ test_email[dot-before-at] ___________________________
+
+email = 'a.b@localhost', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            ("a@b.co", True),
+            ("student@example.edu", True),
+            ("a.example.com", False),
+            ("a@@b.com", False),
+            ("a@localhost", False),
+            ("@b.com", False),
+            ("a.b@localhost", False),
+            ("a@test.com", False),
+            ("A@TEST.COM", False),
+            ("a@.com", True),
+            ("a@sub.test.com", True),
+            ("", False),
+        ],
+        ids=[
+            "valid-short",
+            "valid-regular",
+            "missing-at",
+            "multiple-at",
+            "missing-domain-dot",
+            "empty-local",
+            "dot-before-at",
+            "blocked-domain",
+            "blocked-domain-uppercase",
+            "dot-only-prefix",
+            "subdomain",
+            "empty-email",
+        ],
+    )
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a.b@localhost')
+
+tests_ai/test_validators.py:38: AssertionError
+_____________________ test_email[blocked-domain-uppercase] _____________________
+
+email = 'A@TEST.COM', expected = False
+
+    @pytest.mark.parametrize(
+        "email, expected",
+        [
+            ("a@b.co", True),
+            ("student@example.edu", True),
+            ("a.example.com", False),
+            ("a@@b.com", False),
+            ("a@localhost", False),
+            ("@b.com", False),
+            ("a.b@localhost", False),
+            ("a@test.com", False),
+            ("A@TEST.COM", False),
+            ("a@.com", True),
+            ("a@sub.test.com", True),
+            ("", False),
+        ],
+        ids=[
+            "valid-short",
+            "valid-regular",
+            "missing-at",
+            "multiple-at",
+            "missing-domain-dot",
+            "empty-local",
+            "dot-before-at",
+            "blocked-domain",
+            "blocked-domain-uppercase",
+            "dot-only-prefix",
+            "subdomain",
+            "empty-email",
+        ],
+    )
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('A@TEST.COM')
+
+tests_ai/test_validators.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email[multiple-at] - AssertionError:...
+FAILED tests_ai/test_validators.py::test_email[missing-domain-dot] - Assertio...
+FAILED tests_ai/test_validators.py::test_email[empty-local] - AssertionError:...
+FAILED tests_ai/test_validators.py::test_email[dot-before-at] - AssertionErro...
+FAILED tests_ai/test_validators.py::test_email[blocked-domain-uppercase] - As...
+========================= 5 failed, 15 passed in 0.04s =========================
