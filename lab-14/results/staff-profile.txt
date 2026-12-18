@@ -1,0 +1,37 @@
+Total rows: 296
+staff_id unique: 286 empty: 0
+lastname unique: 50 empty: 0
+firstname unique: 53 empty: 0
+unit_id unique: 12 empty: 0
+unit_name unique: 12 empty: 0
+job_title unique: 11 empty: 0
+education unique: 9 empty: 0
+email unique: 283 empty: 8
+ext_phone unique: 285 empty: 0
+room unique: 187 empty: 1
+hire_date unique: 288 empty: 0
+updated_at unique: 196 empty: 0
+
+education:
+'Бакалавр' 121
+'Магистр' 120
+'Доктор' 49
+'MSc' 1
+'Бакалавр.' 1
+'Master' 1
+'Доктор (Ph.D)' 1
+'магистр' 1
+'Магистр ' 1
+
+job_title:
+'Багш' 57
+'Мэргэжилтэн' 40
+'Дэд профессор' 28
+'Инженер' 26
+'Ахлах мэргэжилтэн' 24
+'Нягтлан бодогч' 23
+'Номын санч' 23
+'Ахлах багш' 20
+'Туслах багш' 19
+'Профессор' 18
+'Менежер' 18
