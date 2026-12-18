@@ -1,7 +1,7 @@
 # Ажил 2 — AI нэгжийн тест
 Огноо: 2026-12-18
 
-AI: cat > tests_ai/test_validators.py <<'PY'
+AI: Claude Sonnet 5.5
 
 ## Code-only prompt
 Write pytest tests for the following Python implementation.
