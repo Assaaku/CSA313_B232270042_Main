@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-14/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/asaku/Documents/GitHub/CSA313_B232270042_Main/lab-14
+configfile: pyproject.toml
+collecting ... collected 20 items
+
+tests_ai/test_validators.py::test_email[valid-short] PASSED              [  5%]
+tests_ai/test_validators.py::test_email[valid-regular] PASSED            [ 10%]
+tests_ai/test_validators.py::test_email[missing-at] PASSED               [ 15%]
+tests_ai/test_validators.py::test_email[multiple-at] PASSED              [ 20%]
+tests_ai/test_validators.py::test_email[missing-domain-dot] PASSED       [ 25%]
+tests_ai/test_validators.py::test_email[empty-local] PASSED              [ 30%]
+tests_ai/test_validators.py::test_email[dot-before-at] PASSED            [ 35%]
+tests_ai/test_validators.py::test_email[blocked-domain] PASSED           [ 40%]
+tests_ai/test_validators.py::test_email[blocked-domain-uppercase] PASSED [ 45%]
+tests_ai/test_validators.py::test_email[dot-only-prefix] PASSED          [ 50%]
+tests_ai/test_validators.py::test_email[subdomain] PASSED                [ 55%]
+tests_ai/test_validators.py::test_email[empty-email] PASSED              [ 60%]
+tests_ai/test_validators.py::test_password_strength[-weak] PASSED        [ 65%]
+tests_ai/test_validators.py::test_password_strength[Abc1234-weak] PASSED [ 70%]
+tests_ai/test_validators.py::test_password_strength[Abc12345-strong] PASSED [ 75%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 80%]
+tests_ai/test_validators.py::test_password_strength[12345678-medium] PASSED [ 85%]
+tests_ai/test_validators.py::test_password_strength[!!!!!!!!-medium] PASSED [ 90%]
+tests_ai/test_validators.py::test_password_strength[abc!!!12-strong] PASSED [ 95%]
+tests_ai/test_validators.py::test_password_strength[abcdefghi-medium] PASSED [100%]
+
+============================== 20 passed in 0.02s ==============================
